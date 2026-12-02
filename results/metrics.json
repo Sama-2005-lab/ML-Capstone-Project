@@ -1,0 +1,249 @@
+{
+  "cleaning": {
+    "raw_rows": 10000,
+    "missing_before": {
+      "Transaction ID": 0,
+      "Item": 969,
+      "Quantity": 479,
+      "Price Per Unit": 533,
+      "Total Spent": 502,
+      "Payment Method": 3178,
+      "Location": 3961,
+      "Transaction Date": 460
+    },
+    "missing_pct_before": {
+      "Transaction ID": 0.0,
+      "Item": 9.7,
+      "Quantity": 4.8,
+      "Price Per Unit": 5.3,
+      "Total Spent": 5.0,
+      "Payment Method": 31.8,
+      "Location": 39.6,
+      "Transaction Date": 4.6
+    },
+    "complete_rows_checked": 7732,
+    "rule_mismatches_in_complete_rows": 0,
+    "price_of_item": {
+      "Cake": 3.0,
+      "Coffee": 2.0,
+      "Cookie": 1.0,
+      "Juice": 3.0,
+      "Salad": 5.0,
+      "Sandwich": 4.0,
+      "Smoothie": 4.0,
+      "Tea": 1.5
+    },
+    "rows_dropped": 26,
+    "clean_rows": 9974,
+    "sanity_checks": {
+      "duplicate rows": 0,
+      "duplicate Transaction IDs": 0,
+      "Quantity <= 0": 0,
+      "Price <= 0": 0,
+      "Total != Quantity x Price": 0
+    },
+    "naive_median_mismatches": 1194,
+    "unknown_counts": {
+      "Item": 495,
+      "Payment Method": 3168,
+      "Location": 3952
+    },
+    "missing_dates": 460
+  },
+  "regression": {
+    "model": "Linear Regression",
+    "target": "Total Spent",
+    "features": [
+      "Quantity",
+      "Item_Coffee",
+      "Item_Cookie",
+      "Item_Juice",
+      "Item_Salad",
+      "Item_Sandwich",
+      "Item_Smoothie",
+      "Item_Tea",
+      "Item_Unknown",
+      "Payment Method_Credit Card",
+      "Payment Method_Digital Wallet",
+      "Payment Method_Unknown",
+      "Location_Takeaway",
+      "Location_Unknown"
+    ],
+    "mse": 3.7283732175856112,
+    "rmse": 1.930899587649656,
+    "r2": 0.8967700020769721,
+    "mean_target": 8.92741126930018,
+    "r2_with_formula_feature": 1.0,
+    "n_train": 7979,
+    "n_test": 1995,
+    "coef": {
+      "Item_Cookie": -5.891024371186439,
+      "Item_Tea": -4.505470668554651,
+      "Item_Coffee": -3.013887434653534,
+      "Location_Takeaway": -0.037253983837862874,
+      "Payment Method_Unknown": -0.03399880622105742,
+      "Payment Method_Credit Card": -0.006222408174511107,
+      "Item_Juice": -0.0031047719782510046,
+      "Payment Method_Digital Wallet": 0.00645139186467659,
+      "Location_Unknown": 0.056993692373896065,
+      "Item_Unknown": 1.2602729329977835,
+      "Item_Smoothie": 3.0519381889902446,
+      "Item_Sandwich": 3.060018894603084,
+      "Quantity": 4.15913147973676,
+      "Item_Salad": 6.079009208169475
+    },
+    "r2_pct": 90,
+    "rmse_pct": 22
+  },
+  "classification": {
+    "model": "Logistic Regression",
+    "target": "high_value (Total Spent >= 12)",
+    "features": [
+      "Item_Coffee",
+      "Item_Cookie",
+      "Item_Juice",
+      "Item_Salad",
+      "Item_Sandwich",
+      "Item_Smoothie",
+      "Item_Tea",
+      "Item_Unknown",
+      "Payment Method_Credit Card",
+      "Payment Method_Digital Wallet",
+      "Payment Method_Unknown",
+      "Location_Takeaway",
+      "Location_Unknown"
+    ],
+    "test_size": 1995,
+    "positive_share": 0.32925606577100464,
+    "baseline_accuracy": 0.6706766917293233,
+    "accuracy": 0.7358395989974937,
+    "precision": 0.5942028985507246,
+    "recall": 0.624048706240487,
+    "f1": 0.6087602078693393,
+    "tn": 1058,
+    "fp": 280,
+    "fn": 247,
+    "tp": 410,
+    "threshold_table": [
+      {
+        "threshold": 0.5,
+        "accuracy": 0.736,
+        "precision": 0.594,
+        "recall": 0.624,
+        "missed (FN)": 247,
+        "false alarms (FP)": 280
+      },
+      {
+        "threshold": 0.4,
+        "accuracy": 0.73,
+        "precision": 0.568,
+        "recall": 0.755,
+        "missed (FN)": 161,
+        "false alarms (FP)": 377
+      },
+      {
+        "threshold": 0.3,
+        "accuracy": 0.71,
+        "precision": 0.532,
+        "recall": 1.0,
+        "missed (FN)": 0,
+        "false alarms (FP)": 578
+      },
+      {
+        "threshold": 0.2,
+        "accuracy": 0.71,
+        "precision": 0.532,
+        "recall": 1.0,
+        "missed (FN)": 0,
+        "false alarms (FP)": 578
+      }
+    ],
+    "accuracy_with_quantity": 0.9949874686716792,
+    "top_features": {
+      "Item_Smoothie": 0.911514500793638,
+      "Item_Sandwich": 0.9010217205105158,
+      "Item_Salad": 0.8089767317218836,
+      "Item_Unknown": 0.38944388051573686
+    },
+    "recall_at_04": 0.755,
+    "precision_at_04": 0.568,
+    "recall_at_03": 1.0,
+    "precision_at_03": 0.532,
+    "fp_at_03": 578
+  },
+  "clustering": {
+    "model": "K-Means",
+    "features": [
+      "Quantity",
+      "Price Per Unit",
+      "Total Spent"
+    ],
+    "chosen_k": 4,
+    "silhouette": 0.4490572592778615,
+    "silhouette_by_k": {
+      "2": 0.41510280384752807,
+      "3": 0.4206983905268241,
+      "4": 0.4490572592778615,
+      "5": 0.45589740016125613,
+      "6": 0.4607698255310518,
+      "7": 0.4799822326843067,
+      "8": 0.4654605021528301,
+      "9": 0.5183916352645602,
+      "10": 0.5304065257420336
+    },
+    "inertia_by_k": {
+      "1": 29921.999999999935,
+      "2": 16181.885744770068,
+      "3": 10524.952334772708,
+      "4": 7317.76368882594,
+      "5": 5449.347544331762,
+      "6": 4563.0016669026045,
+      "7": 3832.984031881155,
+      "8": 3416.453012396578,
+      "9": 2976.049980022118,
+      "10": 2477.118912189006
+    },
+    "profile": [
+      {
+        "cluster": 0,
+        "name": "Many cheap items",
+        "orders": 1495,
+        "quantity": 4.51371237458194,
+        "price": 1.5120401337792642,
+        "total": 6.834113712374582,
+        "share_of_sales": 0.11474360414186564
+      },
+      {
+        "cluster": 1,
+        "name": "Few premium items",
+        "orders": 2987,
+        "quantity": 1.7656511550050218,
+        "price": 3.664211583528624,
+        "total": 6.294944760629394,
+        "share_of_sales": 0.21117000965836347
+      },
+      {
+        "cluster": 2,
+        "name": "Many premium items",
+        "orders": 3284,
+        "quantity": 4.185140073081608,
+        "price": 3.9147381242387334,
+        "total": 16.24786845310597,
+        "share_of_sales": 0.5992452999708003
+      },
+      {
+        "cluster": 3,
+        "name": "Few cheap items",
+        "orders": 2208,
+        "quantity": 1.9945652173913044,
+        "price": 1.5088315217391304,
+        "total": 3.0181159420289854,
+        "share_of_sales": 0.0748410862289706
+      }
+    ],
+    "top_name": "Many premium items",
+    "top_share_orders": 0.32925606577100464,
+    "top_share_sales": 0.5992452999708003,
+    "profile_text": "  - **Many premium items** (3284 orders, avg quantity 4.2, avg price 3.9, avg bill 16.2): 60% of all sales.\n  - **Many cheap items** (1495 orders, avg quantity 4.5, avg price 1.5, avg bill 6.8): 11% of all sales.\n  - **Few premium items** (2987 orders, avg quantity 1.8, avg price 3.7, avg bill 6.3): 21% of all sales.\n  - **Few cheap items** (2208 orders, avg quantity 2.0, avg price 1.5, avg bill 3.0): 7% of all sales."
+  }
+}
